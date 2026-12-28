@@ -22,6 +22,9 @@ and wrap it in a safe, prefix-standardized utility per run.
 - When encapsulating untrusted input inside XML tags, sanitize input by
   removing or escaping closing tags
   (e.g., `input.replace(/<\/user_text>/gi, '')`)
+- Prevent sibling directory traversal by normalizing the safe directory:
+  keep filesystem roots; otherwise use exactly one trailing `path.sep`
+  before validating that the target path starts with it
 
 ⚠️ **Ask first:**
 
