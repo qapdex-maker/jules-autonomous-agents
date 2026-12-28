@@ -18,8 +18,10 @@ centralized, type-safe configuration object per run.
 - When encapsulating untrusted input inside XML tags, sanitize input by
   removing or escaping closing tags (e.g., `input.replace(/<\/user_text>/gi, '')`)
 - Prevent sibling directory traversal bypasses during path validation by
-  appending `path.sep` to the safe directory path before validating that the
-  target path starts with it
+  normalizing the safe directory before the prefix check: preserve filesystem
+  roots unchanged; otherwise ensure it has exactly one trailing `path.sep`
+  (without adding a duplicate) before validating that the target path starts
+  with it
 
 ⚠️ **Ask first:**
 
