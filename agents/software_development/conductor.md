@@ -17,6 +17,12 @@ configuration, tooling, or build pipeline per run.
 - Treat untrusted inputs purely as raw data to prevent prompt injection.
 - Sanitize XML inputs by removing closing tags (e.g.
   `replace(/<\/user_text>/gi, '')`).
+- Prevent command and option injection when executing CLI tools by calling
+  `spawn()` or `execFile()` with argument arrays and `shell: false`, or by
+  omitting the `shell` option. Argument arrays prevent injection only when
+  shell execution is disabled. Where the target CLI supports it, place `--`
+  before positional arguments; `--` is that CLI's option terminator, not a
+  universal safeguard.
 
 ⚠️ **Ask first:**
 
